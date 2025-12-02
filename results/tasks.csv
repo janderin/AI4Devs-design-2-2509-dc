@@ -1,0 +1,141 @@
+HdU,Prioridad,Tarea Scrum,Tipo,Descripción Técnica Detallada
+1.1,P0,T-1.1.1,DATA,"JobPosting Model Setup: Diseño e implementación del modelo con campos clave: title, description, location, salary_range, contract_type, status (ENUM: DRAFT, PUBLISHED, CLOSED), required_skills (Array), user_id."
+,,T-1.1.2,BACK,JobPostingService Implementation: Implementación del servicio de negocio con validaciones y gestión de la lógica de transición de estados entre DRAFT y PUBLISHED.
+,,T-1.1.3,API,"JobPostingController CRUD: Creación de los endpoints POST /api/v1/job-postings (Crear), GET /api/v1/job-postings/{id} (Leer), y PUT /api/v1/job-postings/{id} (Actualizar)."
+,,T-1.1.4,FRONT,JobPostingForm Component Development: Desarrollo de la interfaz de formulario con selector de skills y un editor de texto enriquecido para la descripción.
+1.2,P0,T-1.2.1,DATA,"PublishingTracking Model Setup: Modelo para registrar la auditoría de publicación con job_posting_id, channel_name (ENUM), external_id, y contadores (clicks, applications_count)."
+,,T-1.2.2,BACK,"ChannelPublisherService Integration: Desarrollo de módulos adaptadores para la API de LinkedIn y/o otros portales de empleo, incluyendo manejo de tokens de acceso y errores de publicación."
+,,T-1.2.3,API,PublishingController Endpoint: Exposición del endpoint POST /api/v1/job-postings/{id}/publish que dispara el proceso en los canales seleccionados.
+,,T-1.2.4,FRONT,ChannelSelection Component: Interfaz en el panel de publicación para elegir canales y mapear campos específicos si es necesario.
+1.3,P1,T-1.3.1,DATA,"JobPostingTemplate Model Setup: Modelo para almacenar la estructura de plantillas reusable, con campos de contenido y metadatos de clasificación."
+,,T-1.3.2,BACK,"TemplateService Logic: Lógica para la creación de un nuevo JobPosting a partir de una plantilla seleccionada, sobrescribiendo solo campos específicos."
+,,T-1.3.3,FRONT,"TemplateLibrary View: Vista de catálogo con previsualización y botón de ""Usar Plantilla"" en la página de creación de vacantes."
+1.4,P0,T-1.4.1,BACK,OAuth2Service Setup: Configuración del flujo de OAuth 2.0 (Authorization Code Grant) para LinkedIn y GitHub.
+,,T-1.4.2,BACK,"ProfileExtractorService Mapping: Servicio para recibir la respuesta de la API externa y mapear los campos (experiencia, educación, etc.) al formato interno CandidateProfile."
+,,T-1.4.3,API,ApplicationController Zero-Click: Endpoint POST /api/v1/applications/zero-click para procesar la aplicación con datos sociales y generar un registro de candidatura (CandidateApplication).
+,,T-1.4.4,FRONT,ZeroClickButton Component: Implementación de los botones sociales que redirigen al flujo de autenticación.
+1.5,P2,T-1.5.1,DATA,CandidateProfile Enhancement: Adición de campos estructurados para project_portfolio (JSON) y verified_skills_list al modelo existente.
+,,T-1.5.2,FRONT,ProfileEditor View: Desarrollo de la interfaz para que el candidato cargue y edite activamente su información y proyectos.
+1.6,P2,T-1.6.1,DATA,"SkillTestResult Model Setup: Modelo para almacenar los resultados del test (puntuación, fecha, passing_grade, is_verified)."
+,,T-1.6.2,BACK,SkillAssessmentService Grading: Lógica de calificación automática y emisión de la certificación si se supera el umbral.
+,,T-1.6.3,FRONT,VerifiedBadge Component: Componente visual reutilizable para mostrar las insignias en el perfil.
+1.7,P2,T-1.7.1,DATA,"ProfileViewLog Model: Modelo de auditoría con viewer_company_id, candidate_id, view_timestamp e is_premium_view."
+,,T-1.7.2,BACK,ProfileViewTrackerService Logic: Servicio que registra la vista de perfil asegurando que no se registren múltiples vistas en un corto periodo.
+,,T-1.7.3,FRONT,ViewStatistics Component: Componente gráfico para el candidato premium con el conteo de vistas y listado de empresas.
+2.1,P0,T-2.1.1,DATA,"CandidateApplication Status Flow: Definición del esquema de estados del proceso de reclutamiento (ej. NEW, SCREENING, INTERVIEW, OFFER, HIRED)."
+,,T-2.1.2,BACK,"DashboardDataService Aggregation: Servicio optimizado para calcular métricas de alto nivel (TTH, Conversion Rate) y aplicar filtros de búsqueda a la data consolidada."
+,,T-2.1.3,API,DashboardController Read: Endpoint GET /api/v1/recruiter/dashboard con soporte para parámetros de filtro y paginación.
+,,T-2.1.4,FRONT,"KanbanBoard Component: Desarrollo del tablero visual para arrastrar y soltar candidatos entre estados, con actualización optimista."
+2.2,P1,T-2.2.1,DATA,ApplicationTimeline Model: Modelo para auditar el historial de estados de la candidatura y registrar notas internas (internal_note).
+,,T-2.2.2,BACK,ApplicationTimelineService: Servicio para consultar y formatear el historial de eventos de una aplicación para el candidato.
+,,T-2.2.3,FRONT,TrackingPortal View: Vista de candidato con el Timeline Component que muestra visualmente su progreso.
+2.3,P2,T-2.3.1,DATA,ReportTemplate Model: Modelo para almacenar la configuración de informes personalizados (ej. JSON que define las columnas y agrupaciones).
+,,T-2.3.2,BACK,ReportGeneratorService: Lógica de abstracción sobre la base de datos para ejecutar consultas dinámicas según el template y serializar el resultado a CSV/XLSX.
+,,T-2.3.3,FRONT,"ReportBuilder UI: Interfaz de usuario para seleccionar campos de datos, aplicar filtros y guardar la configuración como plantilla."
+2.4,P1,T-2.4.1,BACK,CalendarService Setup: Implementación de la autenticación Oauth 2.0 (Service Account) para Google Calendar y/o Exchange API.
+,,T-2.4.2,BACK,"InterviewSchedulingService: Lógica para cruzar la disponibilidad de N entrevistadores y un candidato, y proponer horarios mutuamente libres."
+,,T-2.4.3,API,"InterviewController Schedule: Endpoint POST /api/v1/interviews/schedule que acepta la lista de participantes y el timeslot final, y envía las invitaciones."
+,,T-2.4.4,FRONT,AvailabilityChecker Component: Widget de calendario que visualiza la disponibilidad y permite al usuario seleccionar el tiempo.
+2.5,P2,T-2.5.1,DATA,"Assessment and Question Models: Diseño de los modelos para almacenar el contenido de la prueba y la estructura de las preguntas (multirespuesta, ensayo, código)."
+,,T-2.5.2,BACK,"AssessmentEngine Security: Lógica para el control de tiempo, aleatorización de preguntas, y prevención de copiado (ej. bloqueo de foco)."
+,,T-2.5.3,FRONT,TestTaker View: Interfaz de prueba con cronómetro y lógica de guardado de progreso automático.
+2.6,P1,T-2.6.1,DATA,"CandidateFeedback Model: Modelo con interviewer_id, rating_score (numérico), competency_area (ENUM), y campo de texto para private_notes."
+,,T-2.6.2,BACK,FeedbackService Logic: Servicio que valida las calificaciones estructuradas y permite el almacenamiento seguro de notas privadas.
+,,T-2.6.3,FRONT,FeedbackWidget Component: UI modular en el perfil del candidato para ingresar ratings (ej. 1-5 estrellas) y notas.
+2.7,P1,T-2.7.1,DATA,"VacancyChatMessage Model: Modelo para el chat grupal con job_posting_id, sender_id, content, timestamp."
+,,T-2.7.2,BACK,"WebSocketServer Setup: Configuración de un servidor de comunicación en tiempo real (ej. WebSockets, Server-Sent Events) y gestión de salas por job_posting_id."
+,,T-2.7.3,FRONT,TeamChat Component: Implementación de la interfaz de chat en tiempo real con soporte para emojis y notificaciones.
+2.8,P2,T-2.8.1,DATA,PrivateChatMessage Model: Extensión del modelo de chat con encriptación de contenido (E2E si es posible) para el chat candidato-reclutador.
+,,T-2.8.2,BACK,PrivateChatService: Lógica de ruteo de mensajes privados y gestión de salas únicas entre dos usuarios.
+,,T-2.8.3,FRONT,CandidatePrivateChat UI: Interfaz de chat integrada en el portal del candidato con indicadores de lectura.
+2.9,P2,T-2.9.1,DATA,"DebriefingSession Model: Almacena la lista de participantes, session_status, y el resultado final (final_decision)."
+,,T-2.9.2,BACK,DebriefingService Consensus Logic: Servicio para recopilar votos/decisiones de múltiples usuarios y calcular la discrepancia entre las calificaciones.
+,,T-2.9.3,FRONT,"DecisionPoll Component: Widget de votación en la vista de debriefing para la decisión final (Ej. ""Recomendado"", ""No Recomendado"")."
+2.10,P2,T-2.10.1,BACK,"APIGateway Implementation: Configuración del Gateway para controlar el tráfico, la autenticación por API Key y el rate limiting a clientes."
+,,T-2.10.2,DEVOPS,OpenAPISpec Generation: Configuración de la documentación de la API (Swagger/OpenAPI) y automatización de su generación en el proceso CI/CD.
+3.1,P1,T-3.1.1,BACK,CVParserIntegration: Integración con un servicio de procesamiento de lenguaje natural (NLP) o librería externa para análisis y extracción de datos estructurados de archivos PDF/DOCX.
+,,T-3.1.2,API,"CVController Upload: Endpoint POST /api/v1/cv/upload-and-parse que acepta el archivo y devuelve el JSON de datos extraídos (ej. experience, education)."
+,,T-3.1.3,FRONT,"CVReviewModal Component: Modal para que el reclutador revise, corrija y confirme los datos extraídos antes de guardarlos en el perfil del candidato."
+3.2,P1,T-3.2.1,DATA,"CandidateScore Model: Modelo para almacenar la puntuación de matching (match_score, match_breakdown JSON) de un candidato contra una vacante específica."
+,,T-3.2.2,BACK,SemanticMatchingService Logic: Implementación de la lógica de negocio para calcular el peso de las skills obligatorias vs. deseables y generar la puntuación de relevancia.
+,,T-3.2.3,FRONT,ScoreDisplay Component: Componente visual (ej. barra de progreso/porcentaje) para mostrar el match score en la vista de lista de candidatos.
+3.3,P2,T-3.3.1,BACK,"AITextEnhancerService: Integración con la API de un LLM (ej. Gemini, GPT) para enviar texto de la descripción de la vacante y solicitar sugerencias de mejora de tono y detección de sesgos."
+,,T-3.3.2,API,AIToolsController Endpoint: Endpoint POST /api/v1/jobs/enhance que recibe el texto y devuelve las sugerencias como un objeto JSON.
+,,T-3.3.3,FRONT,SuggestionModal Component: Modal que muestra el texto original vs. las sugerencias y permite aplicar las modificaciones con un solo clic.
+3.4,P2,T-3.4.1,BACK,"AssessmentGraderService: Servicio para la corrección automática de pruebas (ej. comparación de código, análisis de palabras clave en ensayos), generando una puntuación objetiva."
+,,T-3.4.2,BACK,ManualOverrideLogic: Implementación de un controlador que permita al reclutador justificar y registrar una puntuación manual que anule la calificación automática.
+,,T-3.4.3,FRONT,"GradingPanel View: Interfaz para el reclutador que muestra el resultado automático, la justificación de la prueba y la opción de anulación manual."
+3.5,P2,T-3.5.1,DATA,"AutomationRule Model: Modelo para almacenar reglas de automatización definidas por el usuario (ej. JSON/YAML con trigger, condition, action)."
+,,T-3.5.2,BACK,"WorkflowEngine Implementation: Desarrollo del motor de reglas que escucha eventos (ej. cambio de estado, puntuación > X) y ejecuta acciones (ej. enviar email, asignar tarea)."
+,,T-3.5.3,FRONT,RuleEditor Component: Interfaz visual (IFTTT-style) para configurar reglas de automatización sin código.
+3.6,P2,T-3.6.1,DATA,"EmailTemplate Model: Modelo para guardar el cuerpo HTML/texto de los templates de email y la lista de variables dinámicas ({candidate_name}, {job_title})."
+,,T-3.6.2,BACK,EmailSendingService: Implementación de un servicio de colas (ej. Redis/RabbitMQ) para el envío asíncrono y masivo de emails personalizados.
+,,T-3.6.3,FRONT,TemplateEditor Component: Editor WYSIWYG para diseñar y probar plantillas de correo electrónico.
+3.7,P3,T-3.7.1,BACK,"AICoachService API Integration: Integración con un servicio avanzado de IA para analizar el perfil del candidato, detectar brechas de habilidades y generar planes de desarrollo."
+,,T-3.7.2,FRONT,CoachingDashboard View: Vista premium para el candidato que muestra el análisis de brechas (Gap Analysis) y las sugerencias personalizadas de mejora.
+3.8,P3,T-3.8.1,BACK,"PredictiveAnalyticsEngine: Desarrollo e integración de un modelo de Machine Learning (ML) para la predicción de métricas (ej. probabilidad de abandono, tiempo de contratación estimado)."
+,,T-3.8.2,API,AnalyticsController: Endpoint GET /api/v1/analytics/predictions que devuelve las predicciones del modelo ML para una vacante activa.
+,,T-3.8.3,FRONT,PredictionWidget Component: Widget en el dashboard del reclutador para mostrar las predicciones clave con su intervalo de confianza.
+3.9,P2,T-3.9.1,BACK,"ContextualAssistantService: Servicio que monitorea la actividad del usuario y el estado de las aplicaciones, aplicando lógica basada en el tiempo y el patrón para generar notificaciones de acción (suggested actions)."
+,,T-3.9.2,FRONT,AssistantWidget Component: Interfaz persistente o flotante que muestra las sugerencias de acción contextualmente relevantes para el reclutador.
+3.10,P2,T-3.10.1,BACK,"PassiveSourcingService: Servicio que consulta APIs externas (ej. GitHub, bases de datos de talento) y aplica los filtros de una vacante para identificar candidatos pasivos."
+,,T-3.10.2,DATA,SourcedCandidate Model: Modelo para almacenar la información de los candidatos encontrados externamente antes de ser contactados (no son aún CandidateProfile).
+,,T-3.10.3,FRONT,SourcingResults View: Interfaz para revisar el listado de candidatos pasivos y la opción de enviar un primer contacto (InitialContactForm Component).
+4.1,P0,T-4.1.1,DATA,"User, Role, Permission Models: Diseño de los modelos para la gestión de usuarios, roles (ej. Admin, Recruiter, Manager) y los permisos asociados (RBAC)."
+,,T-4.1.2,BACK,RBACService Implementation: Implementación del servicio de autenticación y autorización (JWT/Session) y lógica de validación de permisos en los controladores.
+,,T-4.1.3,FRONT,"UserManagementPanel View: Vista de administración para crear, editar, desactivar usuarios y asignar roles."
+4.2,P1,T-4.2.1,DATA,"Configuration Model: Modelo clave-valor para almacenar configuraciones globales de la aplicación (ej. logotipo, colores, URL de integraciones)."
+,,T-4.2.2,BACK,"ConfigService: Servicio para cargar, cachear y actualizar las configuraciones del sistema, asegurando la consistencia entre entornos."
+,,T-4.2.3,FRONT,"SettingsPanel Component: Interfaz de administración para modificar los colores, logo de la empresa (BrandingEditor Component) y otras configuraciones."
+4.3,P1,T-4.3.1,BACK,I18nService Setup: Implementación de la librería de internacionalización (ej. i18next) para gestionar y servir los archivos de traducción (ej. .json de es y en).
+,,T-4.3.2,DEVOPS,TranslationAsset Pipeline: Configuración de la pipeline para compilar y servir los activos de traducción de forma eficiente en el frontend.
+,,T-4.3.3,FRONT,LanguageSelector Component: Dropdown o botón en el header para que el usuario cambie el idioma de la interfaz.
+4.4,P0,T-4.4.1,DATA,"DataConsent Model: Modelo para auditar y registrar el consentimiento del usuario a la política de privacidad y tratamiento de datos (GDPR, LOPD)."
+,,T-4.4.2,BACK,PrivacyService Data Management: Servicio para gestionar peticiones de borrado (Right to Erasure) y exportación de datos (Data Portability) de forma segura.
+,,T-4.4.3,FRONT,"ConsentBanner Component: Banner de cookies y privacidad que obliga al usuario a aceptar para continuar, con enlace a las políticas."
+5.1,P0,T-5.1.1,DATA,"Transaction Model Setup: Modelo central para registrar todos los movimientos financieros: user_id, amount, currency, payment_method, status (PENDING, COMPLETED, FAILED), gateway_tx_id."
+,,T-5.1.2,BACK,"PaymentGatewayService Integration: Desarrollo de interfaces de pago para Stripe y PayPal, manejando la comunicación segura y los webhooks para el estado de la transacción."
+,,T-5.1.3,API,"PaymentController Checkout: Endpoint POST /api/v1/payments/checkout que genera la sesión de pago (Stripe Checkout URL, etc.)."
+,,T-5.1.4,FRONT,PaymentModal Component: Modal para selección de método de pago y redirección a la pasarela externa.
+5.2,P1,T-5.2.1,BACK,SmartContract Development & Deployment: Diseño y despliegue del contrato ERC-20 compatible (TalentCoin) en una red de prueba/producción (ej. Polygon).
+,,T-5.2.2,BACK,WalletService: Servicio para la gestión de las direcciones de billetera (custodial o no custodial) de los usuarios y la lógica de emisión/quema de TalentCoin.
+,,T-5.2.3,FRONT,"CoinDashboard View: Vista de usuario para ver el saldo de TalentCoin, el historial de transacciones en cadena y opciones de staking."
+5.3,P1,T-5.3.1,DATA,"Subscription Model: Modelo para rastrear planes activos: plan_id, start_date, end_date, status (ACTIVE, CANCELED), stripe_subscription_id."
+,,T-5.3.2,BACK,"SubscriptionService Webhooks: Lógica para procesar eventos de Stripe (o similar) como renovación, fallo de pago y cancelación de la suscripción."
+,,T-5.3.3,FRONT,"SubscriptionManager Component: Interfaz para que el cliente gestione su plan, descargue facturas y cancele/modifique la suscripción."
+5.4,P0,T-5.4.1,DATA,"Invoice Model: Modelo con invoice_number, transaction_id, tax_data (ej. RFC), CFDI_path (enlace al XML/PDF)."
+,,T-5.4.2,BACK,VeriFactuService: Servicio de generación de facturas electrónicas que utiliza una librería PAC para el timbrado (sellado) y la validación fiscal (RFC).
+,,T-5.4.3,API,InvoiceController Download: Endpoint GET /api/v1/invoices/{id} que sirve el XML o PDF timbrado para descarga.
+5.5,P2,T-5.5.1,DATA,"RewardLog Model: Modelo de auditoría para registrar la concesión de TalentCoin por actividades (ej. activity_type, amount_granted)."
+,,T-5.5.2,BACK,"RewardEngine: Lógica de negocio que dispara la recompensa de coins al completar acciones predefinidas (ej. completar perfil, referir a un candidato)."
+,,T-5.5.3,FRONT,RewardsTracker Component: Componente que muestra el progreso del usuario para ganar la próxima recompensa (gamificación).
+5.6,P1,T-5.6.1,BACK,"DunningService: Servicio de fondo (cron job) para detectar pagos fallidos, programar reintentos (ej. 3 reintentos en 7 días) y pausar la cuenta si falla."
+,,T-5.6.2,BACK,DunningEmailService: Integración del servicio de email para enviar notificaciones de pago fallido y alertas de suspensión de servicio.
+5.7,P2,T-5.7.1,BACK,"FinanceDashboardService: Servicio que calcula métricas financieras clave para el cliente empresarial (ej. Cost per Hire, ROI) basadas en sus gastos en la plataforma."
+,,T-5.7.2,API,ClientFinanceController: Endpoint GET /api/v1/client/finance/dashboard para obtener los datos agregados.
+,,T-5.7.3,FRONT,"FinancialAnalytics View: Vista con gráficos de costes, tendencias de gasto y alertas de presupuesto."
+5.8,P2,T-5.8.1,DATA,"LoyaltyTier Model: Modelo para definir los niveles de lealtad (ej. Bronze, Silver, Gold) y los descuentos o beneficios asociados."
+,,T-5.8.2,BACK,PricingService Logic: Modificación del servicio de precios para aplicar automáticamente descuentos por volumen o nivel de lealtad en la página de checkout.
+5.9,P3,T-5.9.1,BACK,CurrencyConversionService: Integración con un proveedor de APIs de tipo de cambio y un servicio de remesas (ej. Wise) para optimizar pagos transfronterizos.
+5.10,P1,T-5.10.1,BACK,KYCAMLService Integration: Integración con un servicio de terceros (ej. SumSub) para la verificación de identidad (KYC/AML) en transacciones de alto valor o actividades cripto.
+,,T-5.10.2,DATA,ComplianceLog Model: Modelo de auditoría para registrar el resultado de las verificaciones KYC/AML.
+6.1,P0,T-6.1.1,DEVOPS,"DockerCompose Setup: Creación del archivo docker-compose.yml que define los servicios (backend, frontend, database, redis) y sus volúmenes."
+,,T-6.1.2,DEVOPS,LocalSeeding Script: Script de inicialización que crea las bases de datos locales y las puebla con un conjunto mínimo de datos de prueba (test_data.sql).
+,,T-6.1.3,DEVOPS,README Documentation: Documentación de los pasos exactos para que un nuevo desarrollador ponga en marcha el entorno local.
+6.2,P0,T-6.2.1,DEVOPS,CICD Pipeline (Build Stage): Configuración de la pipeline (GitHub Actions/GitLab CI) para el build de imágenes Docker del backend y frontend.
+,,T-6.2.2,DEVOPS,CICD Pipeline (Test & Scan Stage): Inclusión de pasos para la ejecución de pruebas unitarias/integración y análisis de código estático (SAST) con herramienta.
+,,T-6.2.3,DEVOPS,StagingDeployment Automation: Configuración de la automatización para el despliegue al entorno de Staging solo si todas las pruebas son exitosas.
+6.3,P1,T-6.3.1,DEVOPS,Terraform Setup: Inicialización del proyecto Terraform o CloudFormation con el estado de la infraestructura remoto.
+,,T-6.3.2,DEVOPS,"InfrastructureModules Creation: Creación de módulos reutilizables de IaC para los componentes básicos (VPC, Security Groups, Load Balancers)."
+,,T-6.3.3,DEVOPS,Database Provisioning: Definición del recurso de base de datos (ej. AWS Aurora/RDS) con configuración de alta disponibilidad.
+6.4,P2,T-6.4.1,DEVOPS,HighAvailability Setup: Configuración de la infraestructura para el despliegue multi-zona (Multi-AZ) y Auto Scaling para el clúster de aplicación (ej. ECS Fargate).
+,,T-6.4.2,DEVOPS,SecurityHeaders and WAF: Configuración de CloudFront/ALB para terminación SSL y despliegue de políticas de seguridad WAF para mitigación de DDoS/XSS/SQLi.
+6.5,P3,T-6.5.1,DEVOPS,AutomatedBackup Configuration: Configuración de la política de copias de seguridad automáticas y retención de la base de datos (ej. Point-in-Time Recovery).
+,,T-6.5.2,DEVOPS,CrossRegionReplication: Configuración de la replicación de bases de datos y assets de S3 a una región geográfica diferente (DR).
+,,T-6.5.3,DEVOPS,RecoveryProcedure Documentation: Documentación detallada de los pasos de un plan de recuperación ante desastres (RTO/RPO).
+6.6,P1,T-6.6.1,DEVOPS,"SecretsManager Integration: Migración de credenciales sensibles (claves API, DB passwords) a AWS Secrets Manager o HashiCorp Vault."
+,,T-6.6.2,DEVOPS,"Config Per Environment: Configuración del cargador de variables de entorno para diferenciar dev, staging y prod."
+,,T-6.6.3,DEVOPS,RotationLogic Setup: Configuración de la rotación automática de credenciales de base de datos.
+6.7,P2,T-6.7.1,DEVOPS,"Logging and Tracing Setup: Implementación de un sistema de tracing distribuido (ej. AWS X-Ray, Jaeger) y configuración centralizada de logs (ej. CloudWatch, ELK stack)."
+,,T-6.7.2,DEVOPS,"MonitoringDashboard: Creación de paneles (Grafana o CloudWatch) con métricas clave (latencia, tasa de error, uso de CPU/RAM)."
+,,T-6.7.3,DEVOPS,Alerting Configuration: Definición de umbrales de alerta crítica y configuración de la integración con la herramienta de gestión de incidentes (ej. PagerDuty).
